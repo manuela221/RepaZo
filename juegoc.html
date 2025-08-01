@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+   
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>temas</title>
+    <link rel="stylesheet" href="temas.css">
+  </head> <class="encabezado">
+    <h1 class="titulo">RepaZo</h1>
+  
+</header>
+
+       <nav class="menu">
+  <ul>
+    
+   <li><a href="inicio.html">Inicio</a></li>
+        <li><a href="curiosidades.html">Curiosidades</a></li>
+        <li><a href="temas.html">Temas</a></li>
+        <li><a href="juegoc.html">Juegos</a></li>
+  </ul>
+</nav>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Juego de Círculo</title>
+  <style>
+   
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f0f0;
+    }
+    #juego {
+      width: 600px;
+      height: 400px;
+      margin: 20px auto;
+      position: relative;
+      background-color: #fff;
+      border: 2px solid #ccc;
+    }
+    .circulo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: red;
+      position: absolute;
+      cursor: pointer;
+    }
+    #puntaje {
+      font-size: 24px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Haz clic en el círculo</h1>
+<div id="puntaje">Puntaje: 0</div>
+<div id="juego"></div>
+
+<script>
+  const juego = document.getElementById('juego');
+  const puntajeTexto = document.getElementById('puntaje');
+  let puntaje = 0;
+
+  function crearCirculo() {
+    const circulo = document.createElement('div');
+    circulo.classList.add('circulo');
+
+    const x = Math.random() * (juego.clientWidth - 50);
+    const y = Math.random() * (juego.clientHeight - 50);
+    circulo.style.left = `${x}px`;
+    circulo.style.top = `${y}px`;
+
+    circulo.addEventListener('click', () => {
+      puntaje++;
+      puntajeTexto.textContent = `Puntaje: ${puntaje}`;
+      juego.removeChild(circulo);
+      crearCirculo();
+    });
+
+    juego.appendChild(circulo);
+
+    // El círculo desaparece después de 8 segundos
+    setTimeout(() => {
+      if (juego.contains(circulo)) {
+        juego.removeChild(circulo);
+        crearCirculo();
+      }
+    }, 2000);
+  }
+
+  crearCirculo(); // Iniciar juego
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Adivina el Número</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f2f2f2;
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      width: 200px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+
+    #mensaje {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    #intentos {
+      margin-top: 10px;
+      font-size: 16px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h1> Adivina el Número entre 1 y 1000</h1>
+  <input type="number" id="entrada" min="1" max="1000" placeholder="Ingresa tu número">
+  <button onclick="verificar()">Adivinar</button>
+
+  <div id="mensaje"></div>
+  <div id="intentos">Intentos: 0</div>
+
+  <script>
+    let numeroSecreto = Math.floor(Math.random() * 1000) + 1;
+    let intentos = 0;
+
+    function verificar() {
+      const entrada = document.getElementById('entrada');
+      const mensaje = document.getElementById('mensaje');
+      const intentosTexto = document.getElementById('intentos');
+      const numero = Number(entrada.value);
+
+      if (!numero || numero < 1 || numero > 1000) {
+        mensaje.textContent = "Por favor, ingresa un número válido entre 1 y 1000.";
+        mensaje.style.color = "orange";
+        return;
+      }
+
+      intentos++;
+      intentosTexto.textContent = `Intentos: ${intentos}`;
+
+      if (numero === numeroSecreto) {
+        mensaje.textContent = ` ¡Correcto! Adivinaste el número en ${intentos} intentos.`;
+        mensaje.style.color = "green";
+      } else if (numero < numeroSecreto) {
+        mensaje.textContent = " El número es mayor.";
+        mensaje.style.color = "blue";
+      } else {
+        mensaje.textContent = " El número es menor.";
+        mensaje.style.color = "blue";
+      }
+
+      entrada.value = '';
+      entrada.focus();
+    }
+  </script>
+
+</body>
+</html>
